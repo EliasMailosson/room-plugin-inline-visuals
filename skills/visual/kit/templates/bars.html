@@ -1,0 +1,18 @@
+<figure class="visual" aria-labelledby="bars-heading">
+  <header><h2 id="bars-heading">Decoding takes the most time</h2><p>Time per frame in ms · example data</p></header>
+  <div data-chart>
+    <script type="application/json">
+    {
+      "type": "bar",
+      "stacked": true,
+      "unit": "ms",
+      "x": ["Camera 1", "Camera 2", "Camera 3", "Camera 4"],
+      "series": [
+        {"name": "Decode", "values": [18, 21, 16, 24]},
+        {"name": "Crop", "values": [4, 4, 3, 5]},
+        {"name": "Analyze", "values": [11, 12, 11, 13]}
+      ]
+    }
+    </script>
+  </div>
+</figure>

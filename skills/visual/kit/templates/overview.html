@@ -1,0 +1,25 @@
+<figure class="visual stack" aria-labelledby="overview-heading">
+  <header><h2 id="overview-heading">The camera pipeline this week</h2><p>Example data</p></header>
+  <dl class="stats">
+    <div><dt>Frames</dt><dd>1.2M</dd><dd data-tone="good">12% more than last week</dd></div>
+    <div><dt>Response time</dt><dd>136 ms</dd><dd data-tone="good"><i data-icon="check"></i>under the 200 ms target</dd></div>
+    <div><dt>Dropped frames</dt><dd>0.8%</dd><dd data-tone="warn"><i data-icon="alert"></i>up from 0.5%</dd></div>
+    <div><dt>Cost</dt><dd>$41</dd><dd data-spark="38,39,37,42,40,43,41"></dd></div>
+  </dl>
+  <div>
+    <div role="tablist" aria-label="Details">
+      <button type="button" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Time per step</button>
+      <button type="button" role="tab" id="tab-loss" aria-controls="panel-loss" aria-selected="false">Dropped frames</button>
+    </div>
+    <div role="tabpanel" id="panel-steps">
+      <div data-chart aria-label="Time per step">
+        <script type="application/json">{"type": "bar", "horizontal": true, "unit": "ms", "x": ["Decode", "Analyze", "Crop"], "series": [{"name": "Time", "values": [18, 11, 4]}]}</script>
+      </div>
+    </div>
+    <div role="tabpanel" id="panel-loss" hidden>
+      <div data-chart aria-label="Dropped frames per day">
+        <script type="application/json">{"type": "area", "unit": "%", "x": ["2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15"], "series": [{"name": "Dropped", "tone": "orange", "values": [0.5, 0.4, 0.6, null, 0.9, 1.1, 0.8]}]}</script>
+      </div>
+    </div>
+  </div>
+</figure>

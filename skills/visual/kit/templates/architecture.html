@@ -1,0 +1,24 @@
+<figure class="visual" aria-labelledby="architecture-heading">
+  <header><h2 id="architecture-heading">A cache hit saves a decode</h2><p>From request to preview · example</p></header>
+  <div data-diagram>
+    <script type="application/json">
+    {
+      "nodes": [
+        {"id": "app", "label": "Browser", "note": "Asks for a frame", "icon": "browser", "at": [0, 0.5]},
+        {"id": "api", "label": "Image API", "note": "Looks up the ID", "icon": "server", "tone": "blue", "at": [1, 0.5]},
+        {"id": "cache", "label": "Cache", "note": "Finished frames", "icon": "bolt", "tone": "teal", "at": [2, 0]},
+        {"id": "worker", "label": "Decoder", "note": "Reads and resizes", "icon": "cpu", "tone": "orange", "at": [2, 1]},
+        {"id": "store", "label": "Originals", "note": "Video files", "icon": "database", "tone": "orange", "at": [3, 1]}
+      ],
+      "edges": [
+        {"from": "app", "to": "api"},
+        {"from": "api", "to": "cache", "label": "hit"},
+        {"from": "api", "to": "worker", "label": "miss"},
+        {"from": "worker", "to": "store", "label": "fetch"},
+        {"from": "worker", "to": "cache", "label": "save", "dashed": true}
+      ],
+      "groups": [{"label": "Only on a miss", "tone": "orange", "nodes": ["worker", "store"]}]
+    }
+    </script>
+  </div>
+</figure>

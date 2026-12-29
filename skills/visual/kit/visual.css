@@ -1,0 +1,169 @@
+/* A standalone preview uses system colors. Values from the host win. */
+* { box-sizing: border-box }
+:where(:root) { color-scheme: light dark }
+body { margin: 0 }
+.visual {
+  --ink: var(--foreground, CanvasText);
+  --paper: var(--background, Canvas);
+  --quiet: color-mix(in srgb, var(--muted-foreground, CanvasText) 82%, var(--ink));
+  --rule: var(--border, GrayText);
+  --c-blue: light-dark(#0071d1, #449df0); --c-orange: light-dark(#d75c00, #eb7532); --c-violet: light-dark(#7246cf, #987aef);
+  --c-teal: light-dark(#08856a, #2eb090); --c-amber: light-dark(#b17f00, #c49300); --c-rose: light-dark(#d2316f, #ee5f8d);
+  --good: var(--success-foreground, #1e7e45); --warn: var(--warning-text, #b84a14); --bad: var(--destructive-text, #ba2623);
+  --series: var(--c-blue); --second: var(--c-orange); --tone: var(--edge);
+  --edge: var(--muted-foreground, CanvasText);
+  --corner: var(--radius, 10px);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px;
+  margin: 0; color: var(--ink); font-family: var(--font-sans, system-ui);
+  font-size: var(--font-size, 16px); line-height: 1.5; overflow-wrap: anywhere;
+}
+.visual :where(h2, p, ol, dl, dt, dd, figure, figcaption) { margin: 0 }
+.visual h2 { font-size: 1.25em; font-weight: 600; line-height: 1.25; max-width: 46ch }
+.visual header { margin-block-end: var(--s6) }
+.visual header p, .visual figcaption, .note { color: var(--quiet); font-size: max(.875em, 13px) }
+.visual header p { margin-top: var(--s1) }
+.visual figcaption { margin-top: var(--s4); max-width: 65ch }
+.visual strong, .visual th { font-weight: 600 }
+.visual ol { list-style: none; padding: 0 }
+.num, output, time { font-variant-numeric: tabular-nums }
+.visual svg { display: block; max-width: 100% }
+.visual :focus-visible { outline: 2px solid var(--ink); outline-offset: -2px }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) }
+.flow svg { width: 84px; height: 66px; color: var(--series); margin-block: 0 var(--s2) }
+.flow li { position: relative; border-block-end: 1px solid var(--rule); padding-block-end: var(--s3) }
+@media (min-width: 480px) {
+  .flow li:not(:last-child)::after { content: ''; position: absolute; top: 32px; left: 88px; right: -12px; border-top: 1.5px solid var(--edge) }
+  .flow li:not(:last-child)::before { content: ''; position: absolute; top: 29px; right: -12px; width: 7px; height: 7px; border: solid var(--edge); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg) }
+}
+.flow small { display: block; color: var(--quiet); font-size: max(.875em, 13px) }
+.visual table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start }
+.visual :is(th,td) { text-align: start; vertical-align: top; padding: var(--s3) var(--s2); border-bottom: 1px solid var(--rule) }
+.visual :is(th,td):first-child { padding-left: 0 }
+.visual caption { text-align: start; color: var(--quiet); padding-bottom: var(--s2) }
+.timeline li { display: grid; grid-template-columns: 3.75em 1fr; gap: var(--s4) }
+.timeline li > div { position: relative; border-left: 2px solid var(--edge); padding: 0 0 var(--s6) var(--s4) }
+.timeline li:last-child > div { border-color: transparent; padding-bottom: 0 }
+.timeline li > div::before { content: ''; position: absolute; left: -5px; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--series) }
+.visual label, .visual summary { min-height: 44px; align-content: center }
+.visual input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--series) }
+.control { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 var(--s2) }
+.control input { grid-column: 1 / -1 }
+.samples { width: 100%; height: 76px; color: var(--series) }
+.visual output { font-weight: 600 }
+.visual details { margin-top: var(--s3) }
+.visual summary { color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.question { user-select: all; margin-block-end: var(--s2) }
+@media (max-width: 479px) {
+  .flow { grid-template-columns: 1fr; gap: var(--s4) }
+  .flow li { display: grid; grid-template-columns: 84px 1fr; gap: var(--s3); align-items: center }
+  .flow li + li::before { content: '↓'; position: absolute; color: var(--edge); top: -19px; left: 36px }
+  .flow svg { margin: 0 }
+}
+.visual input[type=range] { appearance: none; background: transparent }
+.visual input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--edge); border-radius: 2px }
+.visual input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; background: var(--series); border: 2px solid var(--paper); border-radius: 50% }
+.visual input[type=range]::-moz-range-track { height: 4px; background: var(--edge); border-radius: 2px }
+.visual input[type=range]::-moz-range-thumb { width: 16px; height: 16px; background: var(--series); border: 2px solid var(--paper); border-radius: 50% }
+:root[data-host-questions] #follow summary { list-style: none }
+:root[data-host-questions] #follow summary::-webkit-details-marker { display: none }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.visual [hidden] { display: none !important }
+.visual [data-tone=blue] { --tone: var(--c-blue) } .visual [data-tone=orange] { --tone: var(--c-orange) } .visual [data-tone=violet] { --tone: var(--c-violet) }
+.visual [data-tone=teal] { --tone: var(--c-teal) } .visual [data-tone=amber] { --tone: var(--c-amber) } .visual [data-tone=rose] { --tone: var(--c-rose) }
+.visual [data-tone=good] { --tone: var(--good) } .visual [data-tone=warn] { --tone: var(--warn) } .visual [data-tone=bad] { --tone: var(--bad) }
+
+/* Icons, buttons, badges, tabs, key figures */
+.icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.visual .icon { display: inline-block; vertical-align: -.25em }
+.visual :is(button, select) { font: inherit; color: inherit; cursor: pointer }
+.visual :is(.btn, select) { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 36px; padding: 0 var(--s3); border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--paper)); border-radius: var(--corner); background: transparent; font-size: max(.875em, 13px); line-height: 1.25; text-decoration: none }
+.visual .btn:hover { background: color-mix(in oklab, var(--ink) 7%, transparent) }
+.visual .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+.visual .btn.primary:hover { background: color-mix(in oklab, var(--ink) 86%, var(--paper)) }
+.visual .btn.quiet { border-color: transparent; color: var(--quiet) }
+.visual .btn.quiet:hover, .visual .btn.quiet[aria-pressed=true] { color: var(--ink) }
+.visual .btn.icon-only { width: 32px; min-height: 32px; padding: 0 }
+.visual :disabled { opacity: .45; cursor: not-allowed }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) }
+.badge { display: inline-flex; align-items: center; gap: var(--s1); padding: 2px var(--s2); border-radius: 6px; background: color-mix(in oklab, var(--tone) 13%, var(--paper)); color: color-mix(in oklab, var(--tone) 45%, var(--ink)); font-size: max(.8125em, 12px); line-height: 1.5 }
+.visual .segments, .visual [role=tablist] { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; padding: 3px; border-radius: calc(var(--corner) + 2px); background: color-mix(in oklab, var(--ink) 7%, var(--paper)) }
+.visual :is(.segments button, [role=tab]) { min-height: 30px; min-width: 0; padding: 4px var(--s3); border: 0; border-radius: calc(var(--corner) - 1px); background: none; color: var(--quiet); font-size: max(.875em, 13px); line-height: 1.25 }
+.visual :is(.segments button, [role=tab]):hover { color: var(--ink) }
+.visual :is(.segments button[aria-pressed=true], [role=tab][aria-selected=true]) { background: color-mix(in oklab, var(--ink) 13%, var(--paper)); color: var(--ink); font-weight: 600 }
+.visual [role=tabpanel] { margin-top: var(--s3) }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: var(--s4) var(--s6) }
+.stats > div { display: flex; flex-direction: column; min-width: 0 }
+.stats dt { color: var(--quiet); font-size: max(.875em, 13px) }
+.stats dd { font-size: 1.625em; font-weight: 600; line-height: 1.3; letter-spacing: -.01em }
+.stats dd ~ dd { display: flex; align-items: center; gap: var(--s1); font-size: max(.8125em, 12px); font-weight: 400; letter-spacing: 0; line-height: 1.5; color: color-mix(in oklab, var(--tone) 55%, var(--ink)) }
+.visual .spark { width: 100px; height: 26px; margin-top: var(--s2) }
+.stack > * + * { margin-top: var(--s6) }
+
+/* Node diagrams: visual.js places the nodes and routes the lines */
+.stage { position: relative; isolation: isolate }
+.wires { position: absolute; inset: 0; overflow: visible; pointer-events: none }
+.wire { fill: none; stroke: color-mix(in oklab, var(--edge) 80%, var(--paper)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.wire[data-tone] { stroke: var(--tone) }
+.wire.dashed { stroke-dasharray: 2 5 }
+.visual .node { position: absolute; display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px var(--s3); border: 1px solid color-mix(in oklab, var(--tone) 42%, var(--paper)); border-radius: var(--corner); background: color-mix(in oklab, var(--tone) 11%, var(--paper)); text-align: start; font-size: max(.875em, 13px); line-height: 1.3; overflow-wrap: break-word; hyphens: auto }
+.visual .node:not([data-tone]) { background: color-mix(in oklab, var(--ink) 5%, var(--paper)); border-color: color-mix(in oklab, var(--ink) 22%, var(--paper)) }
+.node > span { min-width: 0 }
+.node strong { display: block }
+.node small { display: block; margin-top: 2px; color: var(--quiet); font-size: max(.9em, 12px) }
+.node .icon { color: color-mix(in oklab, var(--tone) 85%, var(--ink)); width: 1.5em; height: 1.5em }
+.visual .node[data-kind=choice] { border-radius: 999px; padding-inline: var(--s4) }
+.visual .node[data-kind=external] { border-style: dashed; background: var(--paper) }
+.visual button.node:hover, .visual .node[aria-pressed=true] { border-color: color-mix(in oklab, var(--tone) 90%, var(--ink)) }
+.visual .node[aria-pressed=true] { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 90%, var(--ink)) }
+.group { position: absolute; border: 1px solid color-mix(in oklab, var(--tone) 28%, var(--paper)); border-radius: calc(var(--corner) + 6px); background: color-mix(in oklab, var(--tone) 5%, var(--paper)) }
+.group-name { position: absolute; padding-inline: 2px; border-radius: 4px; font-size: max(.8125em, 12px); line-height: 18px; white-space: nowrap; color: color-mix(in oklab, var(--tone) 40%, var(--ink)) }
+.group-name[data-covers] { background: color-mix(in oklab, var(--tone) 5%, var(--paper)) }
+.edge-label { position: absolute; max-width: 116px; width: max-content; color: var(--quiet); font-size: max(.8125em, 12px); line-height: 1.25 }
+.visual [data-dim] { opacity: .25 }
+.visual .node, .wire, .edge-label { transition: opacity .12s }
+.visual .detail { min-height: 3em; margin-top: var(--s3); font-size: max(.9375em, 13px) }
+
+/* Charts: visual.js draws them, the colors stay here so they follow the theme */
+.chart-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-bottom: var(--s3) }
+.chart-top > .btn { margin-inline-start: auto }
+.chart-top[data-bare] { margin-bottom: calc(-1 * var(--s2)) }
+.legend { display: flex; flex-wrap: wrap; gap: 0 var(--s1) }
+.visual .legend button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 var(--s2); border: 0; border-radius: 6px; background: none; font-size: max(.875em, 13px) }
+.visual .legend button:hover { background: color-mix(in oklab, var(--ink) 7%, transparent) }
+.visual .legend button[aria-pressed=false] { color: var(--quiet); text-decoration: line-through }
+.legend [aria-pressed=false] .key { opacity: .3 }
+.key { width: 10px; height: 10px; flex: none; border-radius: 3px; background: var(--tone) }
+.key.line { width: 14px; height: 3px; border-radius: 2px }
+.chart-plot { position: relative; touch-action: pan-y; border-radius: 4px }
+.visual .chart-plot:focus-visible { outline-offset: 3px }
+.chart-plot svg { overflow: visible }
+.chart-plot text { fill: var(--quiet); font-family: inherit; font-variant-numeric: tabular-nums }
+.chart-plot :is(.value, .name) { fill: var(--ink) }
+.chart-plot :is(.reference-name, .value) { fill: var(--ink); stroke: var(--paper); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round }
+.grid { stroke: color-mix(in oklab, var(--ink) 10%, var(--paper)); fill: none; shape-rendering: crispEdges }
+.grid.zero { stroke: var(--edge) }
+.mark { fill: var(--tone) }
+.area { fill: color-mix(in oklab, var(--tone) 14%, transparent) }
+.area.stacked { fill: color-mix(in oklab, var(--tone) 78%, var(--paper)); stroke: var(--paper); stroke-width: 2 }
+.line { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.line.dotted { stroke-dasharray: 1 5 }
+.dot { fill: var(--tone); stroke: var(--paper); stroke-width: 2 }
+.spark { --tone: var(--series) }
+.reference { fill: none; stroke: var(--quiet); stroke-width: 1.5; stroke-dasharray: 6 4 }
+.hair { stroke: var(--edge) }
+.wash { fill: color-mix(in oklab, var(--ink) 7%, transparent) }
+.tip { position: absolute; z-index: 2; display: grid; gap: 2px; width: max-content; max-width: min(260px, 100%); padding: var(--s2) var(--s3); border: 1px solid color-mix(in oklab, var(--ink) 14%, var(--paper)); border-radius: var(--corner); background: var(--surface-raised, Canvas); box-shadow: 0 4px 14px rgb(0 0 0 / 14%); font-size: max(.8125em, 12px); line-height: 1.5; pointer-events: none }
+.tip > span { display: grid; grid-template-columns: 14px auto 1fr; align-items: center; gap: var(--s2); font-variant-numeric: tabular-nums }
+.tip small { color: var(--quiet); font-size: 1em }
+.scrolls { overflow-x: auto; scrollbar-width: thin }
+.visual .scrolls > table { table-layout: auto }
+.scrolls td { min-width: 5em }
+.visual .scrolls :is(th, td) { padding-block: var(--s2); overflow-wrap: break-word }
+.visual .scrolls .num { text-align: end }
+.scrolls :is(th, td):first-child { position: sticky; left: 0; background: var(--paper) }
+.chart-table :is(td, thead th) { min-width: 4.5em }
+.chart-table td { text-align: end !important; white-space: nowrap }
+.chart-table thead th + th { text-align: end }
+.chart-table :is(th, td) { padding-block: 6px !important }
+@media (pointer: coarse) { .visual :is(.btn, .segments button, [role=tab], .legend button, select) { min-height: 44px } .visual .btn.icon-only { width: 44px } }
+@media (prefers-reduced-motion: reduce) { .visual * { transition: none !important } }

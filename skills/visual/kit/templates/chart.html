@@ -1,0 +1,26 @@
+<figure class="visual" aria-labelledby="chart-heading">
+  <header><h2 id="chart-heading">Response time fell once the cache was on</h2><p>Daily median in ms · example data</p></header>
+  <div data-chart>
+    <script type="application/json">
+    {
+      "type": "line",
+      "unit": "ms",
+      "reference": {"label": "Target", "value": 200},
+      "views": [
+        {"label": "Two weeks",
+          "x": ["2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15"],
+          "series": [
+            {"name": "With cache", "values": [412, 405, 398, 420, 401, 388, 392, 210, 164, 151, 148, 139, 142, 136]},
+            {"name": "Without cache", "values": [415, 402, 404, 418, 409, 395, 397, 406, 411, 399, 403, 408, 396, 401]}
+          ]},
+        {"label": "Last week",
+          "x": ["2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15"],
+          "series": [
+            {"name": "With cache", "values": [210, 164, 151, 148, 139, 142, 136]},
+            {"name": "Without cache", "values": [406, 411, 399, 403, 408, 396, 401]}
+          ]}
+      ]
+    }
+    </script>
+  </div>
+</figure>

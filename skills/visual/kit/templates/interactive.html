@@ -1,0 +1,34 @@
+<figure class="visual" aria-labelledby="interactive-heading">
+  <header><h2 id="interactive-heading">How often should the camera sample?</h2><p>One second of video. Each line is a frame.</p></header>
+  <div class="control"><label for="fps">Frames per second</label><output id="rate" for="fps">8</output>
+    <input id="fps" type="range" min="2" max="24" step="1" value="8"></div>
+  <svg class="samples" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50h240" stroke="currentColor" fill="none"/><path id="ticks" d="M2 50v-30 m30 30v-30 m30 30v-30 m30 30v-30 m30 30v-30 m30 30v-30 m30 30v-30 m30 30v-30" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <p id="interval" aria-live="polite">125 ms between frames.</p>
+  <details id="follow"><summary>Ask about my choice</summary><p class="question" id="question">What does the camera miss at 8 frames per second?</p><small class="note">Select the question to copy it into the chat.</small></details>
+</figure>
+<script>
+{
+  const fps = document.getElementById('fps');
+  const question = document.getElementById('question');
+  function draw() {
+    const n = fps.valueAsNumber;
+    document.getElementById('rate').value = String(n);
+    const interval = Math.round(1000 / n);
+    document.getElementById('interval').textContent = interval + ' ms between frames.';
+    const marks = Array.from({length: n}, (_, i) => 'M' + (2 + 240 * i / n) + ' 50v-30');
+    document.getElementById('ticks').setAttribute('d', marks.join(' '));
+    question.textContent = 'What does the camera miss at ' + n + ' frames per second?';
+  }
+  fps.addEventListener('input', draw);
+  draw();
+  document.querySelector('#follow summary').addEventListener('click', event => {
+    const hostShowsIt = 'hostQuestions' in document.documentElement.dataset;
+    if (hostShowsIt) event.preventDefault();
+    if (event.isTrusted && !document.getElementById('follow').open && parent !== window) {
+      parent.postMessage({type: 'inline-vis:question', version: 1, prompt: question.textContent}, '*');
+    }
+  });
+}
+</script>
